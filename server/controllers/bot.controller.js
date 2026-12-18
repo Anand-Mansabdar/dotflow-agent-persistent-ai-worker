@@ -31,7 +31,7 @@ export const createBot = async (req, res) => {
 
   const bot = await botModel.create({
     userId: req.user._id,
-    body,
+    ...body,
   });
 
   return res.status(200).json({
