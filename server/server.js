@@ -6,6 +6,7 @@ import { errorHandler } from "./data/assets.js";
 import { connectDB } from "./config/db.js";
 import authRouter from "./routes/auth.routes.js";
 import botRouter from "./routes/bot.routes.js";
+import fileRouter from "./routes/file.routes.js";
 
 configDotenv();
 
@@ -29,6 +30,7 @@ app.get("/", (req, res) => {
 
 app.use("/api/auth", authRouter);
 app.use("/api/bots", botRouter);
+app.use("/api/files", fileRouter);
 
 connectDB();
 app.use(errorHandler);

@@ -27,9 +27,11 @@ export const getBot = async (req, res) => {
 };
 
 export const createBot = async (req, res) => {
+  const { userId, ...body } = req.body;
+
   const bot = await botModel.create({
     userId: req.user._id,
-    ...req.body,
+    body,
   });
 
   return res.status(200).json({
@@ -38,6 +40,11 @@ export const createBot = async (req, res) => {
 };
 
 export const deleteBot = async (req, res) => {
+  await chatSessionModel.deleteMany({
+    botId: req.params.id,
+    userId: req.user._id,
+  });
+
   const deletedBot = await botModel.findOneAndDelete({
     _id: req.params.id,
     userId: req.user._id,
@@ -48,11 +55,6 @@ export const deleteBot = async (req, res) => {
       error: "Bot not found",
     });
   }
-
-  await chatSessionModel.deleteMany({
-    botId: req.params.id,
-    userId: req.user._id,
-  });
 
   return res.status(200).json({
     deletedBot,
